@@ -1,0 +1,47 @@
+{
+  
+  "name": "fun-hub-capstone",
+  
+  "version": "1.0.0",
+  
+  "description": "A website to alleviate boredom",
+  
+  "license": "ISC",
+  
+  "author": "Victory",
+  
+  "type": "module",
+  
+  "main": "index.js",
+  
+  "scripts": {
+  
+    
+  "test": "echo \"Error: no test specified\" && exit 1"
+  
+  },
+  
+  "dependencies": {
+  
+    
+  "type": "module",
+  
+    
+  "axios": "^1.13.6",
+  
+    
+  "body-parser": "^2.2.2",
+  
+    
+  "ejs": "^5.0.1",
+  
+    
+  "express": "^5.2.1",
+  
+    
+  "node": "^22.22.1"
+  
+  },
+  
+  "devDependencies": {}
+}

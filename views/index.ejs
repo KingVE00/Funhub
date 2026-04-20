@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Header -->    
+    <head>
+    <div >
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Fun Hub</title>
+        <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="/css/styles.css" rel="stylesheet" />
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
+            <div class="container px-4">
+                <a class="navbar-brand" href="#page-top">Welcome</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#joke">Jokes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#memes">Memes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#genre">Movie genres</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+   <!-- Overlay content -->
+<div class="hero"
+    style="background: 
+       linear-gradient(to bottom, rgba(0,0,0,0.7), #0f0f0f),
+       url('<%= image %>');
+       background-size: cover;
+       background-position: center;">
+
+  <div class="hero-overlay">
+        <% if (content != 429) { %>
+        <h1 class="hero-quote">"<%= content %>"</h1>
+        <a class="btn btn-outline-light btn-sm mt-4" href="#joke">
+            Start scrolling ↓
+        </a>
+        <% } else { %>
+        <h1>Quote unavailable, please try again later.</h1>
+        <% } %>
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+        <!-- Joke section-->
+         
+        <section id="joke" style="background-color: black; color: white; text-align: center;">
+            <div class="container px-4">
+                <div class="row gx-4 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2>Jokes of the day</h2>
+                        <% if (joke !== 429){ %>    <!-- check if the joke data is available, if it is, we display the joke, if not, we display an error message -->
+                            <% console.log(joke + " (joke log)") %>
+                        <p class="lead" style="font-family:Georgia, 'Times New Roman', Times, serif; font-size:xx-large;"><%= joke %></p>
+                        <% } else { %>
+                        <p class="lead">Sorry, the joke API is taking a break right now, try again later!</p>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meme section-->
+        <section  id="memes" style="background-color: black; color: white; text-align: center;">
+            <div class="container px-4">
+                <div class="row gx-4 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2>Memes of the day</h2> 
+                        <% if (meme != 429 && typeof meme !== "undefined"){ %>
+                        <a href="<%= meme.postLink %>" target="_blank" title="<%= meme.title %>">
+                            <img src="<%= meme.url %>" style="width: 200px; align-content: center; height: auto;">
+                        </a>
+                        <p class="lead"><%= meme.title %></p>
+
+                        <p></p>
+                        <% } else { %>
+                        <p class="lead">Sorry, the meme API is taking a break right now, try again later!</p>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        
+        
+      
+        <!-- Genre section-->
+        <section id="genre" style="background-color: black; color: white; text-align: center;">
+            <div class="container px-4">
+                <div class="row gx-4 justify-content-center">
+                    <div class="col-lg-8">                  
+
+    <div class="container">
+        <h2 class="text-center mb-5">Movie Genres</h2>
+        
+        <!-- Form 1: Simple Elegant Search Function -->
+        <div class="form-container">
+            <form action="/#genre" method="get">
+                <div class="input-group mb-3 shadow-sm rounded-pill overflow-hidden">
+                    <input type="text" name="movieName" class="form-control border-0 py-3 px-4" placeholder="Explore different movie genres and discover new films!" aria-label="Search term">
+                    <button class="btn btn-primary px-4 search-btn" type="submit">
+                        <i class="bi bi-search animated-icon"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+                        <% if (genre != 429 && typeof genre !== "undefined"){ %> <!-- check if the genre data is available, if it is, we display the movie cards, if not, we display an error message -->
+                        <% for (let i = 0; i < genre.length; i++ ) { %>    <!-- loop through each movie in the genre array -->
+                            
+                        <div class="card" style="width: 18rem;">
+                        <img class="card-img-top" src="<%= genre[i].Poster %>" alt="Movie poster image" >
+                        <div class="card-body" style="background-color: black;">
+                            <h5 class="card-title"><%= genre[i].Title %></h5>
+                            <p class="card-text">Year: <%= genre[i].Year %></p>
+                            <p> Type: <%= genre[i].Type %> </p>
+                            <a href="https://www.imdb.com/title/<%= genre[i].imdbID %>/" class="btn btn-primary">View on IMDB</a>
+                        </div>
+                        </div>
+                        <br>
+                        <br>
+                        <% } %>
+
+                        <% } else { %>
+                        <p class="lead">Sorry, the genre API is taking a break right now, try again later!</p>
+                        <% console.log(genre + " (genre error)") %>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer-->
+        <footer class="py-5 bg-dark">
+            <div class="container px-4"><p class="m-0 text-center text-white">Copyright &copy; Fun Hub 2026</p></div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="../js/scripts.js"></script>
+</div>
+</body>
+</html>
