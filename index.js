@@ -6,7 +6,8 @@
 // Overall, I'm pretty happy with how it turned out, and I'm glad I was able to learn so much in the process.
 //TBH, I don't even know where to start with this code, it's a mess ngl, but it works, and that's all that matters.
 // Kind of ashamed to admit but halfway through I got fed up and helped myself with ALOT of advice from chatgpt and copilot
-// They even wrote the first 6 lines of the comment lol
+// They didn't flat out write the code for me but I did ask them advice on why sometimes my code didn't work instead of figuring it out myself
+// Co-pilot did write the first 6 lines of these comments lol
 // I still wrote a lot of the code myself tho, and I still learned a lot from it, so I don't feel too bad about it
 
 
